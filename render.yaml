@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: velo-lager
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/me
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_SECRET
+        generateValue: true
+      - key: APP_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false
